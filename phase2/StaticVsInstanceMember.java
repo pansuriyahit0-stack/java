@@ -43,9 +43,7 @@ class BankAccount{
 // Static methods: Utility/helper methods that don't need an object's instance fields. They cannot directly access non-static fields or use this.
 
 // Static blocks: Run once when the class is first loaded into memory, useful for initializing static data. 
-/*
 
-*/
 public class StaticVsInstanceMember {
     public static void main(String[] args) {
         BankAccount person1 = new BankAccount("Hit", 2000);
