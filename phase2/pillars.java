@@ -12,9 +12,11 @@
 class BankAccount {
     private String accountHolder;
     private double balance;
-
-    BankAccount(String accountHolder, double balance) {
+    BankAccount(String accountHolder) {
         this.accountHolder = accountHolder;
+    }
+    BankAccount(String accountHolder, double balance) {
+        this(accountHolder); // Constructor chaining to initialize accountHolder
         this.balance = balance;
     }
 
@@ -38,6 +40,9 @@ class BankAccount {
     public String getAccountHolder(){
         return accountHolder;
     }
+    public void applyInterest() {
+        balance = balance * 2 / 100;
+    }
 }
 
 // 2.inheritance
@@ -52,7 +57,7 @@ class SavingsAccount extends BankAccount {
         super(accountHolder, balance); // Call the constructor of the base class
         this.interestRate = interestRate;
     }
-
+    @Override
     public void applyInterest() {
         double interest = getBalance() * interestRate / 100;
         deposit(interest);// Use the deposit method from the base class to add interest
@@ -69,3 +74,52 @@ class SavingsAccount extends BankAccount {
 
 // issue with multiple inheritance and hybrid inheritance in java is that if two superclasses have a method with the same signature, then the derived class will not know which method to call. This is known as Diamond Problem.
 
+// 3.Polymorphism
+// Polymorphism is the ability of an object to take on many forms.
+// In java, polymorphism is mainly divided into two types:
+// 1. Compile-time polymorphism (Static polymorphism): Method overloading is an example of compile-time polymorphism. It occurs when multiple methods in the same class have the same name but different parameters (different type or number of parameters).
+
+// 2. Runtime polymorphism (Dynamic polymorphism): Method overriding is an example of runtime polymorphism. It occurs when a subclass provides a specific implementation of a method that is already defined in its superclass. The method to be called is determined at runtime based on the object type.
+
+// use of runtime polymorphism is that it allows us to write more flexible and reusable code. We can define a method in the superclass and override it in the subclass to provide specific behavior for different types of objects. This allows us to write code that can work with different types of objects without knowing their exact type at compile time.
+
+// object of superclass can refer to the object of subclass. This is known as upcasting. Upcasting allows us to treat objects of different subclasses as objects of the superclass, enabling polymorphic behavior.
+
+// for example in above example we can create an object of BankAccount class and assign it to an object of SavingsAccount class. This allows us to call the methods of BankAccount class on the SavingsAccount object, enabling polymorphic behavior.       
+
+// syntex BankAccount account = new SavingsAccount("John Doe", 1000, 5); // Upcasting
+// Downcasting is not possible in java.
+
+
+// 4.Abstraction
+// Abstraction is the process of hiding the implementation details and showing only the functionality to the user
+// In java, abstraction is achieved using abstract classes and interfaces.
+// abstract class is a class that cannot be instantiated and may contain abstract methods (methods without a body) that must be implemented by subclasses. An interface is a reference type in java that can contain only abstract methods, default methods, static methods, and constant variables. A class can implement multiple interfaces, allowing for multiple inheritance of behavior.
+
+// what is concrete class in java? A concrete class is a class that can be instantiated and may contain both abstract and non-abstract methods. A concrete class provides implementations for all the abstract methods inherited from its abstract superclass or interfaces.
+
+public class pillars {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount("John Doe", 1000);
+        account.deposit(500);
+        account.displayBalance(); // Output: Your balance is 1500.0
+
+        SavingsAccount savingsAccount = new SavingsAccount("Jane Doe", 2000, 5);
+        savingsAccount.applyInterest();
+        savingsAccount.displayBalance(); // Output: Your balance is 2100.0
+
+        // Upcasting example
+        BankAccount upcastedAccount = new SavingsAccount("Alice", 3000, 3);
+        upcastedAccount.deposit(500);
+        upcastedAccount.displayBalance(); // Output: Your balance is 3500.0
+        upcastedAccount.applyInterest(); 
+        // Hear upcastedAccount.applyInterest() call method of sevingsAccount class because applyInterest() is overridden in SavingsAccount class. 
+
+        // If we not override applyInterest() method in SavingsAccount class then upcastedAccount.applyInterest() call method of BankAccount class because upcastedAccount is reference of BankAccount class.
+
+        // If apply Interest() method not define in BankAccount class then upcastedAccount.applyInterest() will give compilation error because applyInterest() method is not defined in BankAccount class. even though it is defined in SavingsAccount class because upcastedAccount is reference of BankAccount class. 
+
+
+
+    }
+}
