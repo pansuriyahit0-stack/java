@@ -76,6 +76,7 @@ public class ObjectClassMethods {
         // Demonstrate toString()
         System.out.println(account1.toString()); // Default toString() output
         System.out.println(account2.toString());
+        System.out.println(account1);// same as toString();
 
         // Demonstrate equals()
         System.out.println("Are accounts equal? " + account1.equals(account2));

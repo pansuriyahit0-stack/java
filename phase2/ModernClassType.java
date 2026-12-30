@@ -1,5 +1,10 @@
-record Point(int x, int y) {}
+// sealed 
+sealed class Shape permits Circle, Rectangle {}
+final class Circle extends Shape {}
+final class Rectangle extends Shape {}
 
+
+record Point(int x, int y) {}
 public class ModernClassType {
     public static void main(String[] args) {
         Point p1 = new Point(10, 20);
@@ -10,3 +15,4 @@ public class ModernClassType {
         System.out.println(p1.equals(p2));    // true
     }
 }
+// hear 

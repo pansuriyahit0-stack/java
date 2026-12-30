@@ -12,6 +12,7 @@
 class BankAccount {
     private String accountHolder;
     private double balance;
+    
     // Hear this two members are private and can be accessed only through the methods of this class. This is data hiding.
     // We can make it protected so derived class can access it but other classes can't access it. This is also data hiding.
     BankAccount(String accountHolder) {
@@ -67,6 +68,7 @@ class SavingsAccount extends BankAccount {
         deposit(interest);// Use the deposit method from the base class to add interest
     }
 }
+
 // use of super keyword to access the members of the base class from the derived class.
 
 
@@ -86,6 +88,7 @@ class SavingsAccount extends BankAccount {
 // Polymorphism is the ability of an object to take on many forms.
 // In java, polymorphism is mainly divided into two types:
 // 1. Compile-time polymorphism (Static polymorphism): Method overloading is an example of compile-time polymorphism. It occurs when multiple methods in the same class have the same name but different parameters (different type or number of parameters).
+// 
 
 // 2. Runtime polymorphism (Dynamic polymorphism): Method overriding is an example of runtime polymorphism. It occurs when a subclass provides a specific implementation of a method that is already defined in its superclass. The method to be called is determined at runtime based on the object type.
 
@@ -182,6 +185,7 @@ public class pillars {
 
         // If apply Interest() method not define in BankAccount class then upcastedAccount.applyInterest() will give compilation error because applyInterest() method is not defined in BankAccount class. even though it is defined in SavingsAccount class because upcastedAccount is reference of BankAccount class. 
 
+        // write code for add two number
 
 
     }
